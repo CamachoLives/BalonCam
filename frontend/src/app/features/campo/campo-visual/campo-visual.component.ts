@@ -24,115 +24,115 @@ export interface CanchaConEstado {
       ])
     ]),
     trigger('pulseGlow', [
-      state('disponible', style({ boxShadow: '0 0 20px rgba(52, 211, 153, 0.4)' })),
-      state('ocupada', style({ boxShadow: '0 0 15px rgba(251, 146, 60, 0.3)' })),
+      state('disponible', style({ boxShadow: '0 0 20px rgba(52, 211, 153, 0.35)' })),
+      state('ocupada', style({ boxShadow: '0 0 15px rgba(251, 146, 60, 0.25)' })),
       state('inactiva', style({ boxShadow: 'none' })),
       transition('* => *', animate('500ms ease'))
     ])
   ],
   template: `
     <div class="relative w-full" [@fadeIn]>
-      <!-- Leyenda -->
-      <div class="flex flex-wrap gap-4 mb-6 justify-center">
+      <!-- Leyenda empresarial -->
+      <div class="flex flex-wrap gap-5 mb-6 justify-center">
         <div class="flex items-center gap-2">
-          <div class="w-4 h-4 rounded bg-emerald-500 shadow-lg shadow-emerald-500/50"></div>
-          <span class="text-sm text-white/70">Disponible</span>
+          <span class="w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20"></span>
+          <span class="text-xs font-medium text-slate-300">Disponible</span>
         </div>
         <div class="flex items-center gap-2">
-          <div class="w-4 h-4 rounded bg-amber-500 shadow-lg shadow-amber-500/50"></div>
-          <span class="text-sm text-white/70">Reservada</span>
+          <span class="w-3 h-3 rounded-full bg-amber-500 ring-4 ring-amber-500/20"></span>
+          <span class="text-xs font-medium text-slate-300">Ocupación Parcial</span>
         </div>
         <div class="flex items-center gap-2">
-          <div class="w-4 h-4 rounded bg-orange-500 animate-pulse"></div>
-          <span class="text-sm text-white/70">En proceso</span>
+          <span class="w-3 h-3 rounded-full bg-orange-500 ring-4 ring-orange-500/20"></span>
+          <span class="text-xs font-medium text-slate-300">Sin Cupos</span>
         </div>
         <div class="flex items-center gap-2">
-          <div class="w-4 h-4 rounded bg-gray-600"></div>
-          <span class="text-sm text-white/70">No disponible</span>
+          <span class="w-3 h-3 rounded-full bg-slate-500"></span>
+          <span class="text-xs font-medium text-slate-300">Fuera de Servicio</span>
         </div>
       </div>
 
       <!-- Campo principal: Fútbol 11 -->
       @if (canchaPrincipal()) {
-        <div class="relative w-full rounded-2xl overflow-hidden shadow-2xl"
-             style="aspect-ratio: 1.9/1; min-height: 240px;">
+        <div class="relative w-full rounded-2xl overflow-hidden shadow-2xl border border-slate-700/80"
+             style="aspect-ratio: 1.9/1; min-height: 260px;">
 
-          <!-- Grass background con líneas del campo -->
           <div class="campo-grass absolute inset-0 flex items-center justify-center">
-            <!-- Líneas del campo de fútbol -->
-            <div class="absolute inset-0 opacity-20">
-              <!-- Círculo central -->
-              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
-                          w-28 h-28 rounded-full border-2 border-white"></div>
-              <!-- Punto central -->
-              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
-                          w-2 h-2 bg-white rounded-full"></div>
-              <!-- Línea central vertical -->
+            <!-- Líneas reglamentarias -->
+            <div class="absolute inset-0 opacity-20 pointer-events-none">
+              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full border-2 border-white"></div>
+              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 bg-white rounded-full"></div>
               <div class="absolute top-0 bottom-0 left-1/2 w-0.5 bg-white"></div>
-              <!-- Área izquierda -->
               <div class="absolute top-1/4 left-0 h-1/2 w-1/4 border-r-2 border-white"></div>
-              <!-- Área derecha -->
               <div class="absolute top-1/4 right-0 h-1/2 w-1/4 border-l-2 border-white"></div>
             </div>
 
-            <!-- Label del campo grande -->
-            <div class="absolute top-3 left-3 bg-black/40 backdrop-blur-sm rounded-lg px-3 py-1.5 z-20">
-              <p class="text-white/90 text-xs font-semibold uppercase tracking-wider">
-                {{ canchaPrincipal()!.nombre }}
-              </p>
-              <p class="text-emerald-400 text-xs">Fútbol 11 · {{ canchaPrincipal()!.precioPorHora | currency:'COP':'symbol':'1.0-0' }}/hr</p>
+            <!-- Cabecera flotante campo completo -->
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-20 pointer-events-none">
+              <div class="bg-slate-950/80 backdrop-blur-md border border-white/10 rounded-xl px-3.5 py-2 pointer-events-auto">
+                <p class="text-white text-xs font-bold uppercase tracking-wider">
+                  {{ canchaPrincipal()!.nombre }}
+                </p>
+                <p class="text-emerald-400 text-xs font-medium">
+                  Fútbol 11 · {{ canchaPrincipal()!.precioPorHora | currency:'COP':'symbol':'1.0-0' }}/hr
+                </p>
+              </div>
+
+              <button type="button"
+                      (click)="abrirFicha($event, canchaPrincipal()!)"
+                      class="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950/85 hover:bg-slate-900 text-slate-200 hover:text-white border border-white/15 text-xs font-semibold backdrop-blur-md transition-all shadow-lg">
+                <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Ver Ficha ({{ canchaPrincipal()!.fotos?.length || 0 }})</span>
+              </button>
             </div>
 
-            <!-- Overlay de estado del campo grande si no hay subcanchas -->
-            @if (!tieneSubcanchas()) {
-              <div class="absolute inset-0 flex items-center justify-center cursor-pointer z-10"
-                   [class]="getOverlayClaseCampoGrande()"
-                   (click)="seleccionarCanchaGrande()">
-                <div class="text-center">
-                  <span class="text-4xl">{{ getIconoCampoGrande() }}</span>
-                  <p class="text-white font-bold text-lg mt-1">{{ canchaPrincipal()!.nombre }}</p>
-                  <p class="text-white/80 text-sm">{{ getTextoEstadoCampoGrande() }}</p>
-                </div>
-              </div>
-            }
-
-            <!-- Subcanchas de fútbol 5 (divididas horizontalmente) -->
+            <!-- Subcanchas de fútbol 5 -->
             @if (tieneSubcanchas()) {
-              <div class="absolute inset-0 flex flex-col sm:flex-row gap-1 p-2 z-10">
+              <div class="absolute inset-0 flex flex-col sm:flex-row gap-2 p-3 pt-16 z-10">
                 @for (item of subcanchasConEstado(); track item.cancha.id) {
-                  <div class="flex-1 rounded-xl cursor-pointer transition-all duration-300 relative overflow-hidden group border-2"
+                  <div class="flex-1 rounded-xl cursor-pointer transition-all duration-300 relative overflow-hidden group border"
                        [@pulseGlow]="item.estadoGeneral"
                        [class]="getClaseSubcancha(item)"
                        (click)="seleccionarSubcancha(item)"
                        (mouseenter)="hoveredCancha = item.cancha.id"
                        (mouseleave)="hoveredCancha = null">
 
-                    <!-- Grass interior sutil -->
-                    <div class="absolute inset-0 opacity-30"
-                         style="background: repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(0,0,0,0.05) 20px, rgba(0,0,0,0.05) 40px)">
-                    </div>
+                    <!-- Botón superior derecho de Ficha Visual -->
+                    <button type="button"
+                            (click)="abrirFicha($event, item.cancha)"
+                            title="Ver fotos y especificaciones"
+                            class="absolute top-2.5 right-2.5 z-20 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-950/75 hover:bg-slate-900 text-slate-200 hover:text-white border border-white/15 text-[11px] font-medium backdrop-blur-sm transition-all">
+                      <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      </svg>
+                      <span>Ficha</span>
+                    </button>
 
                     <!-- Contenido del slot -->
-                    <div class="absolute inset-0 flex flex-col items-center justify-center p-2">
-                      <span class="text-2xl mb-1">{{ getIconoSubcancha(item) }}</span>
-                      <p class="text-white font-bold text-sm text-center leading-tight">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center p-3">
+                      <span class="w-2.5 h-2.5 rounded-full mb-2" [class]="getPuntoEstadoSubcancha(item)"></span>
+                      <p class="text-white font-bold text-base text-center leading-tight">
                         {{ item.cancha.nombre }}
                       </p>
-                      <p class="text-white/70 text-xs text-center mt-0.5">Fútbol 5</p>
-                      <div class="mt-2 px-2 py-0.5 rounded-full text-xs font-semibold"
+                      <p class="text-slate-300 text-xs text-center mt-0.5 font-medium">Fútbol 5</p>
+
+                      <div class="mt-2.5 px-2.5 py-0.5 rounded-md text-xs font-semibold"
                            [class]="getBadgeClaseSubcancha(item)">
                         {{ getTextoEstadoSubcancha(item) }}
                       </div>
-                      <p class="text-white/60 text-xs mt-1">
+
+                      <p class="text-slate-200 font-semibold text-xs mt-1.5">
                         {{ item.cancha.precioPorHora | currency:'COP':'symbol':'1.0-0' }}/hr
                       </p>
                     </div>
 
-                    <!-- Hover effect -->
                     @if (hoveredCancha === item.cancha.id && item.estadoGeneral !== 'inactiva') {
-                      <div class="absolute inset-0 bg-white/10 flex items-end justify-center pb-3" [@fadeIn]>
-                        <span class="text-white text-xs font-medium bg-black/40 px-3 py-1 rounded-full">
-                          Ver horarios →
+                      <div class="absolute inset-x-0 bottom-0 bg-slate-950/70 py-1.5 flex items-center justify-center backdrop-blur-xs" [@fadeIn]>
+                        <span class="text-emerald-300 text-xs font-semibold tracking-wide">
+                          Seleccionar horario →
                         </span>
                       </div>
                     }
@@ -146,22 +146,21 @@ export interface CanchaConEstado {
 
       <!-- Loading state -->
       @if (!canchaPrincipal() && !error()) {
-        <div class="w-full rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center"
+        <div class="w-full rounded-2xl bg-slate-900/60 border border-slate-800 flex items-center justify-center"
              style="aspect-ratio: 1.9/1; min-height: 240px;">
           <div class="text-center">
-            <div class="w-12 h-12 border-4 border-emerald-500/30 border-t-emerald-500 rounded-full animate-spin mx-auto mb-3"></div>
-            <p class="text-white/50">Cargando canchas...</p>
+            <div class="w-10 h-10 border-2 border-emerald-500/30 border-t-emerald-500 rounded-full animate-spin mx-auto mb-3"></div>
+            <p class="text-slate-400 text-sm">Sincronizando disponibilidad en tiempo real...</p>
           </div>
         </div>
       }
 
       @if (error()) {
-        <div class="w-full rounded-2xl bg-red-900/20 border border-red-500/30 flex items-center justify-center p-8"
+        <div class="w-full rounded-2xl bg-rose-950/30 border border-rose-500/30 flex items-center justify-center p-8"
              style="min-height: 200px;">
           <div class="text-center">
-            <span class="text-4xl">⚠️</span>
-            <p class="text-red-300 mt-2">{{ error() }}</p>
-            <button class="btn-secondary mt-4 text-sm" (click)="cargar()">Reintentar</button>
+            <p class="text-rose-300 font-medium text-sm">{{ error() }}</p>
+            <button class="btn-secondary mt-4 text-xs" (click)="cargar()">Reintentar conexión</button>
           </div>
         </div>
       }
@@ -171,6 +170,7 @@ export interface CanchaConEstado {
 export class CampoVisualComponent implements OnInit {
   @Input() fecha: string = new Date().toISOString().split('T')[0];
   @Output() canchaSeleccionada = new EventEmitter<{ cancha: Cancha; fecha: string }>();
+  @Output() verFichaCancha = new EventEmitter<Cancha>();
 
   private canchaService = inject(CanchaService);
 
@@ -206,7 +206,7 @@ export class CampoVisualComponent implements OnInit {
         this.cargarDisponibilidad();
       },
       error: (err) => {
-        this.error.set('No se pudo conectar con el servidor. ¿Está el backend corriendo?');
+        this.error.set('No se pudo conectar con el servidor de reservas.');
         console.error(err);
       }
     });
@@ -230,66 +230,50 @@ export class CampoVisualComponent implements OnInit {
   }
 
   getClaseSubcancha(item: CanchaConEstado): string {
-    const base = 'shadow-xl';
+    const base = 'shadow-xl backdrop-blur-xs';
     switch (item.estadoGeneral) {
-      case 'disponible': return `${base} bg-emerald-900/60 border-emerald-400 hover:bg-emerald-800/70 hover:border-emerald-300 hover:scale-[1.02]`;
-      case 'parcial': return `${base} bg-amber-900/60 border-amber-400 hover:bg-amber-800/70`;
-      case 'ocupada': return `${base} bg-orange-900/50 border-orange-400/60`;
-      case 'inactiva': return `${base} bg-gray-900/60 border-gray-600 cursor-not-allowed opacity-60`;
+      case 'disponible': return `${base} bg-slate-950/65 border-emerald-500/60 hover:bg-slate-900/75 hover:border-emerald-400`;
+      case 'parcial': return `${base} bg-slate-950/65 border-amber-500/60 hover:bg-slate-900/75 hover:border-amber-400`;
+      case 'ocupada': return `${base} bg-slate-950/75 border-orange-500/50`;
+      case 'inactiva': return `${base} bg-slate-950/85 border-slate-700 cursor-not-allowed opacity-65`;
     }
   }
 
   getBadgeClaseSubcancha(item: CanchaConEstado): string {
     switch (item.estadoGeneral) {
-      case 'disponible': return 'bg-emerald-500 text-white';
-      case 'parcial': return 'bg-amber-500 text-white';
-      case 'ocupada': return 'bg-orange-500 text-white';
-      case 'inactiva': return 'bg-gray-600 text-gray-300';
+      case 'disponible': return 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+      case 'parcial': return 'bg-amber-500/20 text-amber-300 border border-amber-500/30';
+      case 'ocupada': return 'bg-orange-500/20 text-orange-300 border border-orange-500/30';
+      case 'inactiva': return 'bg-slate-800 text-slate-400 border border-slate-700';
+    }
+  }
+
+  getPuntoEstadoSubcancha(item: CanchaConEstado): string {
+    switch (item.estadoGeneral) {
+      case 'disponible': return 'bg-emerald-400 shadow-sm shadow-emerald-400';
+      case 'parcial': return 'bg-amber-400 shadow-sm shadow-amber-400';
+      case 'ocupada': return 'bg-orange-400';
+      case 'inactiva': return 'bg-slate-500';
     }
   }
 
   getTextoEstadoSubcancha(item: CanchaConEstado): string {
     const disp = item.slots.filter(s => s.estado === 'DISPONIBLE').length;
     switch (item.estadoGeneral) {
-      case 'disponible': return `${disp} horarios libres`;
+      case 'disponible':
       case 'parcial': return `${disp} horarios libres`;
       case 'ocupada': return 'Sin horarios';
-      case 'inactiva': return 'Cerrada';
+      case 'inactiva': return 'Mantenimiento';
     }
   }
 
-  getIconoSubcancha(item: CanchaConEstado): string {
-    switch (item.estadoGeneral) {
-      case 'disponible': return '🟢';
-      case 'parcial': return '🟡';
-      case 'ocupada': return '🟠';
-      case 'inactiva': return '⬜';
-    }
-  }
-
-  getOverlayClaseCampoGrande(): string {
-    return 'bg-emerald-900/50 hover:bg-emerald-800/60 border-2 border-emerald-400 transition-all duration-300';
-  }
-
-  getIconoCampoGrande(): string { return '⚽'; }
-
-  getTextoEstadoCampoGrande(): string {
-    const principal = this.canchaPrincipal();
-    if (!principal) return '';
-    const slots = this.disponibilidad()[principal.id] ?? [];
-    const disp = slots.filter(s => s.estado === 'DISPONIBLE').length;
-    return disp > 0 ? `${disp} horarios disponibles` : 'Sin horarios disponibles';
+  abrirFicha(event: Event, cancha: Cancha) {
+    event.stopPropagation();
+    this.verFichaCancha.emit(cancha);
   }
 
   seleccionarSubcancha(item: CanchaConEstado) {
     if (item.estadoGeneral === 'inactiva') return;
     this.canchaSeleccionada.emit({ cancha: item.cancha, fecha: this.fecha });
-  }
-
-  seleccionarCanchaGrande() {
-    const principal = this.canchaPrincipal();
-    if (principal) {
-      this.canchaSeleccionada.emit({ cancha: principal, fecha: this.fecha });
-    }
   }
 }

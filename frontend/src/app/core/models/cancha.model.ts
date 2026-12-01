@@ -12,4 +12,9 @@ export interface Cancha {
   posicionY: number;
   canchaPadre?: Cancha;
   ordenVisual: number;
+  tipoSuperficie?: string;
+  dimensiones?: string;
+  iluminacion?: string;
+  amenidades?: string[];
+  fotos?: string[];
 }

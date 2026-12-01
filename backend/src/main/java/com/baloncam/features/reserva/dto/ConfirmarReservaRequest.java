@@ -16,6 +16,10 @@ public class ConfirmarReservaRequest {
     @Email
     private String email;
 
+    private String metodoPago;
+    private String referenciaPago;
+    private Double montoPagado;
+
     public String getToken() { return token; }
     public void setToken(String token) { this.token = token; }
     public String getNombre() { return nombre; }
@@ -24,4 +28,10 @@ public class ConfirmarReservaRequest {
     public void setTelefono(String telefono) { this.telefono = telefono; }
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
+    public String getMetodoPago() { return metodoPago; }
+    public void setMetodoPago(String metodoPago) { this.metodoPago = metodoPago; }
+    public String getReferenciaPago() { return referenciaPago; }
+    public void setReferenciaPago(String referenciaPago) { this.referenciaPago = referenciaPago; }
+    public Double getMontoPagado() { return montoPagado; }
+    public void setMontoPagado(Double montoPagado) { this.montoPagado = montoPagado; }
 }

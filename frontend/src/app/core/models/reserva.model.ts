@@ -31,6 +31,9 @@ export interface ConfirmarReservaRequest {
   nombre: string;
   telefono: string;
   email?: string;
+  metodoPago?: string;
+  referenciaPago?: string;
+  montoPagado?: number;
 }
 
 export interface Reserva {
@@ -45,5 +48,8 @@ export interface Reserva {
   clienteNombre: string;
   clienteTelefono: string;
   clienteEmail?: string;
+  metodoPago?: string;
+  referenciaPago?: string;
+  montoPagado?: number;
   createdAt: string;
 }

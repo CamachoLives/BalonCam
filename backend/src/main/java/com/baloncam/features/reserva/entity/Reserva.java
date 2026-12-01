@@ -48,6 +48,15 @@ public class Reserva {
     @Column(name = "cliente_email", length = 150)
     private String clienteEmail;
 
+    @Column(name = "metodo_pago", length = 40)
+    private String metodoPago = "TRANSFERENCIA";
+
+    @Column(name = "referencia_pago", length = 100)
+    private String referenciaPago;
+
+    @Column(name = "monto_pagado")
+    private Double montoPagado;
+
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
@@ -76,6 +85,12 @@ public class Reserva {
     public void setClienteTelefono(String clienteTelefono) { this.clienteTelefono = clienteTelefono; }
     public String getClienteEmail() { return clienteEmail; }
     public void setClienteEmail(String clienteEmail) { this.clienteEmail = clienteEmail; }
+    public String getMetodoPago() { return metodoPago; }
+    public void setMetodoPago(String metodoPago) { this.metodoPago = metodoPago; }
+    public String getReferenciaPago() { return referenciaPago; }
+    public void setReferenciaPago(String referenciaPago) { this.referenciaPago = referenciaPago; }
+    public Double getMontoPagado() { return montoPagado; }
+    public void setMontoPagado(Double montoPagado) { this.montoPagado = montoPagado; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public LocalDateTime getConfirmadaAt() { return confirmadaAt; }
     public void setConfirmadaAt(LocalDateTime confirmadaAt) { this.confirmadaAt = confirmadaAt; }

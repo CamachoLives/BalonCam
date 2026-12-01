@@ -33,4 +33,19 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
         ORDER BY r.horaInicio
     """)
     List<Reserva> findReservasActivasPorCanchaYFecha(Long canchaId, LocalDate fecha);
+
+    @Query("""
+        SELECT r FROM Reserva r
+        JOIN FETCH r.cancha
+        WHERE r.fecha = :fecha
+        ORDER BY r.horaInicio ASC
+    """)
+    List<Reserva> findTodasPorFechaAdmin(LocalDate fecha);
+
+    @Query("""
+        SELECT r FROM Reserva r
+        JOIN FETCH r.cancha
+        ORDER BY r.fecha DESC, r.horaInicio ASC
+    """)
+    List<Reserva> findTodasAdmin();
 }

@@ -136,6 +136,9 @@ public class ReservaService {
         reserva.setClienteNombre(req.getNombre());
         reserva.setClienteTelefono(req.getTelefono());
         reserva.setClienteEmail(req.getEmail());
+        reserva.setMetodoPago(req.getMetodoPago() != null && !req.getMetodoPago().isBlank() ? req.getMetodoPago() : "TRANSFERENCIA");
+        reserva.setReferenciaPago(req.getReferenciaPago());
+        reserva.setMontoPagado(req.getMontoPagado() != null ? req.getMontoPagado() : bloqueo.getCancha().getPrecioPorHora());
         reserva.setConfirmadaAt(LocalDateTime.now());
         reservaRepository.save(reserva);
 
@@ -158,6 +161,25 @@ public class ReservaService {
         reservaRepository.save(reserva);
     }
 
+    @Transactional(readOnly = true)
+    public List<ReservaDTO> listarReservasAdmin(LocalDate fecha) {
+        List<Reserva> lista = (fecha != null)
+                ? reservaRepository.findTodasPorFechaAdmin(fecha)
+                : reservaRepository.findTodasAdmin();
+        return lista.stream().map(this::mapToDTO).toList();
+    }
+
+    @Transactional
+    public ReservaDTO cambiarEstadoAdmin(Long id, EstadoReserva nuevoEstado) {
+        Reserva reserva = reservaRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Reserva no encontrada: " + id));
+        reserva.setEstado(nuevoEstado);
+        if (nuevoEstado == EstadoReserva.CONFIRMADA && reserva.getConfirmadaAt() == null) {
+            reserva.setConfirmadaAt(LocalDateTime.now());
+        }
+        return mapToDTO(reservaRepository.save(reserva));
+    }
+
     @Scheduled(fixedDelay = 60_000)
     @Transactional
     public void limpiarBloqueosExpirados() {
@@ -172,6 +194,7 @@ public class ReservaService {
             r.getFecha(), r.getHoraInicio(), r.getHoraFin(),
             r.getEstado().name(),
             r.getClienteNombre(), r.getClienteTelefono(), r.getClienteEmail(),
+            r.getMetodoPago(), r.getReferenciaPago(), r.getMontoPagado(),
             r.getCreatedAt()
         );
     }

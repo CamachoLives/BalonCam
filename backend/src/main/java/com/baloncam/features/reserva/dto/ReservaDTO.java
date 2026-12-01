@@ -16,5 +16,8 @@ public record ReservaDTO(
     String clienteNombre,
     String clienteTelefono,
     String clienteEmail,
+    String metodoPago,
+    String referenciaPago,
+    Double montoPagado,
     LocalDateTime createdAt
 ) {}

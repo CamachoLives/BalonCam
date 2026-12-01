@@ -1,6 +1,8 @@
 package com.baloncam.features.cancha.entity;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "canchas")
@@ -13,7 +15,7 @@ public class Cancha {
     @Column(nullable = false, length = 100)
     private String nombre;
 
-    @Column(length = 255)
+    @Column(length = 500)
     private String descripcion;
 
     @Enumerated(EnumType.STRING)
@@ -39,6 +41,26 @@ public class Cancha {
 
     @Column(name = "orden_visual")
     private Integer ordenVisual;
+
+    @Column(name = "tipo_superficie", length = 100)
+    private String tipoSuperficie = "Grama Sintética FIFA Quality Pro";
+
+    @Column(name = "dimensiones", length = 60)
+    private String dimensiones = "40m x 20m";
+
+    @Column(name = "iluminacion", length = 100)
+    private String iluminacion = "Reflectores LED Alta Potencia";
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "cancha_amenidades", joinColumns = @JoinColumn(name = "cancha_id"))
+    @Column(name = "amenidad")
+    private List<String> amenidades = new ArrayList<>();
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "cancha_fotos", joinColumns = @JoinColumn(name = "cancha_id"))
+    @OrderColumn(name = "orden_foto")
+    @Column(name = "url_foto", length = 500)
+    private List<String> fotos = new ArrayList<>();
 
     public Cancha() {}
 
@@ -71,4 +93,19 @@ public class Cancha {
 
     public Integer getOrdenVisual() { return ordenVisual; }
     public void setOrdenVisual(Integer ordenVisual) { this.ordenVisual = ordenVisual; }
+
+    public String getTipoSuperficie() { return tipoSuperficie; }
+    public void setTipoSuperficie(String tipoSuperficie) { this.tipoSuperficie = tipoSuperficie; }
+
+    public String getDimensiones() { return dimensiones; }
+    public void setDimensiones(String dimensiones) { this.dimensiones = dimensiones; }
+
+    public String getIluminacion() { return iluminacion; }
+    public void setIluminacion(String iluminacion) { this.iluminacion = iluminacion; }
+
+    public List<String> getAmenidades() { return amenidades; }
+    public void setAmenidades(List<String> amenidades) { this.amenidades = amenidades; }
+
+    public List<String> getFotos() { return fotos; }
+    public void setFotos(List<String> fotos) { this.fotos = fotos; }
 }

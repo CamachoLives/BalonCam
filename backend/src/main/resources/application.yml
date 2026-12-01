@@ -3,12 +3,13 @@ spring:
     name: baloncam-backend
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/baloncam
-    username: baloncam_user
-    password: baloncam123
+    url: jdbc:postgresql://localhost:5432/BalonCam_DB
+    username: postgres
+    password: 1234
     driver-class-name: org.postgresql.Driver
 
   jpa:
+    defer-datasource-initialization: true
     hibernate:
       ddl-auto: update
     show-sql: false
@@ -22,6 +23,12 @@ spring:
     init:
       mode: always
       data-locations: classpath:data.sql
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 5MB
+      max-request-size: 10MB
 
 server:
   port: 8080
@@ -37,3 +44,7 @@ baloncam:
     duracion-minutos: 5
   cors:
     allowed-origins: "http://localhost:4200"
+  storage:
+    upload-dir: uploads/canchas
+  admin:
+    pin-acceso: "2026"
